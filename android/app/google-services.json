@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1080230224712",
+    "project_id": "tvosdemo",
+    "storage_bucket": "tvosdemo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080230224712:android:a534ce929036a9e7fa097d",
+        "android_client_info": {
+          "package_name": "com.tvtest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-p_9dnU4ouxQqy-mRYSqCjzhfWqAgtZ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

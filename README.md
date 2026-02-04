@@ -1,97 +1,380 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# TVTest
 
-# Getting Started
+A demo React Native application built specifically for TV platforms (tvOS and Android TV). This project showcases TV-optimized UI components, remote control navigation, video playback, and Firebase Remote Config integration.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **TV-Optimized UI**: Built with `react-native-tvos` for native TV platform support
+- **Spatial Navigation**: D-pad/remote control navigation using `react-tv-space-navigation`
+- **Video Playback**: Integrated `react-native-video` for streaming content
+- **Firebase Integration**: Remote Config for dynamic content management
+- **State Management**: Zustand for lightweight state management
+- **Storage**: MMKV for fast, secure local storage
+- **Continue Watching**: Track and resume video progress
+- **Responsive Design**: Pixel-perfect scaling for various TV screen sizes
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| Category               | Technology                                     |
+| ---------------------- | ---------------------------------------------- |
+| **Framework**          | `react-native-tvos` 0.83.0                     |
+| **Navigation**         | React Navigation v7 (Native Stack)             |
+| **Spatial Navigation** | `react-tv-space-navigation` 6.0.0-beta1        |
+| **Animation**          | React Native Reanimated 4.x                    |
+| **State Management**   | Zustand 5.x                                    |
+| **Storage**            | MMKV 4.x                                       |
+| **Video Player**       | `react-native-video` 6.x                       |
+| **Firebase**           | @react-native-firebase/app, remote-config 23.x |
+| **Language**           | TypeScript 5.8                                 |
 
-```sh
-# Using npm
-npm start
+## Prerequisites
 
-# OR using Yarn
-yarn start
+Before running this project, ensure you have the following installed:
+
+### Required Software
+
+| Software           | Version   | Purpose                           |
+| ------------------ | --------- | --------------------------------- |
+| **Node.js**        | >= 20     | JavaScript runtime                |
+| **npm**            | Latest    | Package manager                   |
+| **Ruby**           | >= 2.6.10 | CocoaPods dependency (iOS/tvOS)   |
+| **Bundler**        | Latest    | Ruby gem manager                  |
+| **Java JDK**       | 17+       | Android build                     |
+| **Android Studio** | Latest    | Android development               |
+| **Xcode**          | Latest    | iOS/tvOS development (macOS only) |
+| **CocoaPods**      | >= 1.13   | iOS dependency manager            |
+
+### Platform-Specific Requirements
+
+#### Android TV Development
+
+- Android SDK with API level 33+
+- Android TV emulator or physical Android TV device
+- Enable Developer Mode on your Android TV device
+
+#### tvOS Development (macOS only)
+
+- Xcode 15+
+- Apple TV simulator or physical Apple TV
+- Apple Developer Account (for physical device deployment)
+
+## Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd TVTest
 ```
 
-## Step 2: Build and run your app
+### 2. Install JavaScript Dependencies
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npm install
 ```
 
-### iOS
+### 3. Install Ruby Dependencies (iOS/tvOS only)
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+```bash
 bundle install
 ```
 
-Then, and every time you update your native dependencies, run:
+### 4. Install iOS/tvOS Pods (macOS only)
 
-```sh
+```bash
+cd ios
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### 5. Configure Firebase
 
-```sh
-# Using npm
+This project uses Firebase Remote Config for dynamic content. To set up Firebase:
+
+1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
+2. Add an Android app and download `google-services.json` to `android/app/`
+3. Add an iOS/tvOS app and download `GoogleService-Info.plist` to `ios/TVTest/`
+
+> **Note**: The demo includes Firebase configuration files inside ios / android folders.
+
+## Running the App
+
+### Starting Metro Bundler
+
+In a separate terminal, start the Metro bundler:
+
+```bash
+npm start
+```
+
+### Running on Android TV
+
+#### Using Emulator
+
+```bash
+npm run android
+```
+
+#### Using Physical Device
+
+1. Enable Developer Mode on your Android TV
+2. Enable USB Debugging
+3. Connect via ADB (wirelessly or USB)
+4. Run:
+   ```bash
+   npm run android
+   ```
+
+### Running on tvOS
+
+#### Using Simulator
+
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+#### Using Physical Apple TV
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+1. Connect your Apple TV to Mac via USB-C
+2. Select your Apple TV as the destination in Xcode
+3. Run from Xcode or use:
+   ```bash
+   npm run ios
+   ```
 
-## Step 3: Modify your app
+## Project Structure
 
-Now that you have successfully run the app, let's make changes!
+```
+TVTest/
+├── App.tsx                          # App entry point, navigation setup
+├── package.json                     # Dependencies and scripts
+├── metro.config.js                  # Metro bundler configuration
+├── babel.config.js                  # Babel configuration
+├── tsconfig.json                    # TypeScript configuration
+│
+├── android/                         # Android TV native code
+│   ├── app/
+│   │   ├── build.gradle             # App-level Gradle config
+│   │   └── src/main/
+│   │       ├── AndroidManifest.xml  # TV manifest declarations
+│   │       └── java/com/tvtest/
+│   │           └── MainActivity.kt  # Main Android activity
+│   └── build.gradle                 # Project-level Gradle config
+│
+├── ios/                             # iOS/tvOS native code
+│   ├── TVTest/
+│   │   ├── AppDelegate.swift        # App delegate
+│   │   ├── Info.plist               # App configuration
+│   │   └── PrivacyInfo.xcprivacy    # Privacy manifest
+│   ├── Podfile                      # CocoaPods dependencies
+│   └── TVTest.xcodeproj/            # Xcode project
+│
+└── src/                             # Source code
+    ├── components/
+    │   ├── common/                  # Shared components
+    │   │   ├── Focusable.tsx        # Focusable wrapper component
+    │   │   └── Stagger.tsx          # Stagger animation component
+    │   ├── player/                  # Video player components
+    │   │   ├── VideoPlayer.tsx      # Main video player
+    │   │   ├── PlayIcon.tsx         # Play button icon
+    │   │   ├── PauseIcon.tsx        # Pause button icon
+    │   │   └── BackIcon.tsx         # Back button icon
+    │   └── tv/                      # TV-specific components
+    │       ├── TVActiveBanner.tsx   # Featured content banner
+    │       ├── TVButton.tsx         # TV-optimized button
+    │       ├── TVCard.tsx           # Content card
+    │       ├── TVSectionRow.tsx     # Horizontal scrollable row
+    │       ├── ContinueWatchingSection.tsx
+    │       └── MainTVGrid.tsx       # Main content grid
+    │
+    ├── navigation/
+    │   ├── index.ts                 # Navigation exports
+    │   └── RootNavigation.tsx       # Root stack navigator
+    │
+    ├── screens/
+    │   ├── HomeScreen/
+    │   │   ├── HomeScreen.tsx       # Home screen component
+    │   │   ├── HomeScreen.styles.ts # Home screen styles
+    │   │   └── index.ts             # Exports
+    │   └── PlayerScreen/
+    │       ├── PlayerScreen.tsx     # Video player screen
+    │       └── index.ts             # Exports
+    │
+    ├── services/
+    │   ├── firebase/
+    │   │   ├── remoteConfig.ts      # Firebase Remote Config service
+    │   │   └── index.ts             # Firebase exports
+    │   ├── videoProgress.ts         # Video progress tracking
+    │   └── index.ts                 # Service exports
+    │
+    ├── store/
+    │   ├── contentStore.ts          # Content state management
+    │   ├── playerStore.ts           # Player state management
+    │   ├── userStore.ts             # User state management
+    │   ├── middleware.ts            # Store middleware
+    │   └── index.ts                 # Store exports
+    │
+    ├── hooks/
+    │   ├── useGetRemoteConfig.ts    # Remote Config hook
+    │   └── index.ts                 # Hook exports
+    │
+    ├── utils/
+    │   ├── remote-control/
+    │   │   ├── RemoteControlManager.ts       # Remote control manager
+    │   │   ├── RemoteControlManager.interface.ts
+    │   │   ├── CustomEventEmitter.ts
+    │   │   └── supported-keys.ts     # Supported remote keys
+    │   ├── scaled-pixels/
+    │   │   └── index.ts             # Pixel scaling utilities
+    │   └── index.ts                 # Utility exports
+    │
+    ├── theme/
+    │   └── index.ts                 # Theme configuration
+    │
+    ├── types/
+    │   ├── content.ts               # Content type definitions
+    │   ├── user.ts                  # User type definitions
+    │   ├── react-native-pixel-perfect.d.ts
+    │   └── index.ts                 # Type exports
+    │
+    └── storage/
+        └── index.ts                 # Storage exports
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## TV-Specific Considerations
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Remote Control Navigation
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+TV apps use D-pad/remote navigation rather than touch. This project uses `react-tv-space-navigation` for spatial navigation:
 
-## Congratulations! :tada:
+**Supported Controls:**
 
-You've successfully run and modified your React Native App. :partying_face:
+- **D-Pad**: Navigate Up/Down/Left/Right
+- **Enter/Select**: Activate focused item
+- **Long Enter**: Additional action (if configured)
+- **Back**: Navigate back
 
-### Now what?
+### Focus Management
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+All interactive elements must be properly focusable:
 
-# Troubleshooting
+```typescript
+<View focusable>
+  {' '}
+  // Makes container focusable
+  <TVButton onFocus={() => {}} /> // Individual focus handling
+</View>
+```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Visual Feedback
 
-# Learn More
+Provide clear visual feedback for focused states:
 
-To learn more about React Native, take a look at the following resources:
+- Scale transformations
+- Border/shadow highlights
+- Color changes
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Platform Manifests
+
+Both platforms declare `LEANBACK_LAUNCHER` for TV compatibility:
+
+**Android** ([AndroidManifest.xml](android/app/src/main/AndroidManifest.xml)):
+
+- TV banner configuration
+- Leanback launcher category
+- Touchscreen feature declarations
+
+**tvOS** ([Info.plist](ios/TVTest/Info.plist)):
+
+- TV-specific settings
+- React Native TV banner
+
+## Development Scripts
+
+| Command           | Description         |
+| ----------------- | ------------------- |
+| `npm start`       | Start Metro bundler |
+| `npm run android` | Run on Android TV   |
+| `npm run ios`     | Run on tvOS         |
+| `npm run lint`    | Run ESLint          |
+| `npm test`        | Run Jest tests      |
+
+## Troubleshooting
+
+### Android TV Issues
+
+**App not appearing on TV launcher**
+
+- Verify `LEANBACK_LAUNCHER` category in AndroidManifest.xml
+- Check that the app is installed on the correct profile
+
+**Metro bundler connection issues**
+
+```bash
+# Clear Metro cache
+npm start -- --reset-cache
+
+# Or reset everything
+rm -rf node_modules
+npm install
+cd android && ./gradlew clean && cd ..
+```
+
+### tvOS Issues
+
+**CocoaPods errors**
+
+```bash
+# Reinstall pods
+cd ios
+rm -rf Pods Podfile.lock
+bundle exec pod install
+cd ..
+```
+
+**Build errors in Xcode**
+
+- Clean build folder: Cmd+Shift+K
+- Reset simulator: iOS Simulator > Reset Content and Settings
+- Verify `RCTNewArchEnabled` is set to `true` in Info.plist
+
+### Firebase Issues
+
+**Remote Config not fetching**
+
+- Verify `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) are correctly placed
+- Check Firebase console for Remote Config configuration
+- Enable Remote Config in your Firebase project
+
+**Build errors after adding Firebase**
+
+```bash
+# iOS/tvOS
+cd ios
+bundle exec pod install
+cd ..
+
+# Android
+cd android
+./gradlew clean
+cd ..
+```
+
+## New Architecture
+
+This project uses the React Native New Architecture (TurboModules/Fabric):
+
+- Enabled in [Info.plist](ios/TVTest/Info.plist) with `RCTNewArchEnabled: true`
+- Reanimated configured with worklets support in [babel.config.js](babel.config.js)
+
+## TypeScript Configuration
+
+The project extends `@react-native/typescript-config` with additional type definitions for third-party libraries.
+
+## License
+
+This project is a demo application for educational purposes.
+
+## Contributing
+
+This is a demo project. Feel free to fork and modify for your own use cases.
